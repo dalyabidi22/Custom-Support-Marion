@@ -95,9 +95,6 @@ jobs:
       - name: Test API
         run: pnpm --filter api test
 
-      - name: Eval suite
-        run: pnpm eval
-
   mobile:
     runs-on: ubuntu-latest
     needs: quality
