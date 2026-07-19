@@ -1,0 +1,3 @@
+packages:
+- "apps/*"  # this is the root of the monorepo
+- "packages/*"  # this is the root of the monorepo

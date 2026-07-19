@@ -1,0 +1,39 @@
+{
+  "name": "Custom-Support-Marion",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "stop": "bash scripts/stop.sh",
+    "dev:api": "pnpm --filter api dev",
+    "dev:app": "pnpm --filter chatmarion dev",
+    "build": "turbo build",
+    "test": "turbo test",
+    "codegen": "pnpm --filter api openapi:export && pnpm --filter @repo/api-client codegen",
+    "codegen:verify": "pnpm codegen && pnpm --filter @repo/api-client typecheck && pnpm --filter chatmarion typecheck",
+    "eas:build:preview": "pnpm codegen:verify && pnpm --filter chatmarion eas:build:preview",
+    "eas:build:preview:ios": "pnpm codegen:verify && pnpm --filter chatmarion eas:build:preview:ios",
+    "eas:build:preview:android": "pnpm codegen:verify && pnpm --filter chatmarion eas:build:preview:android",
+    "eas:submit:ios": "pnpm --filter chatmarion eas:submit:ios",
+    "openapi": "pnpm --filter api openapi:export",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "eval": "pnpm --filter api eval",
+    "db:up": "bash scripts/ensure-db.sh",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:seed": "pnpm --filter api db:seed",
+    "db:setup": "bash scripts/ensure-db.sh && bash scripts/ensure-ollama.sh && pnpm db:migrate && pnpm db:seed",
+    "db:reseed": "pnpm db:setup",
+    "db:seed-rag": "bash scripts/ensure-db.sh && pnpm --filter api db:seed-rag",
+    "db:clear-chat": "bash scripts/ensure-db.sh && pnpm --filter api db:clear-chat"
+  },
+  "devDependencies": {
+    "turbo": "^2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.25.0"
+}

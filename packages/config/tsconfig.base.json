@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+      "strict": true,                          // enables the whole strict family
+      "noUncheckedIndexedAccess": true,        // arr[0] is T | undefined — catches real bugs
+      "exactOptionalPropertyTypes": true,      // { x?: string } ≠ { x: string | undefined }
+      "noImplicitOverride": true,
+      "noFallthroughCasesInSwitch": true,
+      "noUnusedLocals": true,
+      "noUnusedParameters": true,
+      "verbatimModuleSyntax": true,            // forces `import type` — cleaner builds
+      "skipLibCheck": true,
+      "target": "ES2022",
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext"
+    }
+  }

@@ -1,0 +1,26 @@
+{
+  "extends": [
+    "expo/tsconfig.base",
+    "../../packages/config/tsconfig.base.json"
+  ],
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/assets/*": [
+        "./assets/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "css.d.ts",
+    "nativewind-env.d.ts"
+  ]
+}

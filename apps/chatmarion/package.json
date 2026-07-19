@@ -1,0 +1,81 @@
+{
+  "name": "chatmarion",
+  "main": "expo-router/entry",
+  "version": "1.0.0",
+  "jest": {
+    "preset": "jest-expo",
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|@rn-primitives|nativewind|react-native-css-interop|@shopify/flash-list))"
+    ]
+  },
+  "dependencies": {
+    "@expo/ui": "~57.0.3",
+    "@repo/api-client": "workspace:*",
+    "@rn-primitives/slot": "^1.5.2",
+    "@shopify/flash-list": "^2.3.2",
+    "@tanstack/react-query": "^5.101.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "expo": "~57.0.2",
+    "expo-constants": "~57.0.3",
+    "expo-device": "~57.0.0",
+    "expo-font": "~57.0.0",
+    "expo-glass-effect": "~57.0.0",
+    "expo-image": "~57.0.0",
+    "expo-linking": "~57.0.1",
+    "expo-router": "~57.0.3",
+    "expo-splash-screen": "~57.0.2",
+    "expo-status-bar": "~57.0.0",
+    "expo-symbols": "~57.0.0",
+    "expo-system-ui": "~57.0.0",
+    "expo-updates": "~57.0.6",
+    "expo-web-browser": "~57.0.0",
+    "nativewind": "^4.2.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.0",
+    "react-native-css-interop": "0.2.6",
+    "react-native-gesture-handler": "~2.32.0",
+    "react-native-reanimated": "4.5.0",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "4.25.2",
+    "react-native-web": "~0.21.0",
+    "react-native-worklets": "0.10.0",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^3.4.19",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "devDependencies": {
+    "babel-preset-expo": "~57.0.1",
+    "@repo/config": "workspace:*",
+    "@testing-library/react-native": "^14.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.2.2",
+    "eas-cli": "^16.28.0",
+    "eslint": "^10.6.0",
+    "jest": "^29.7.0",
+    "jest-expo": "^57.0.1",
+    "react-test-renderer": "19.2.3",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "eas-build-post-install": "cd ../.. && pnpm codegen",
+    "dev": "expo start",
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "eas:init": "eas init",
+    "eas:build:preview": "eas build --profile preview --platform all",
+    "eas:build:preview:ios": "eas build --profile preview --platform ios",
+    "eas:build:preview:android": "eas build --profile preview --platform android",
+    "eas:submit:ios": "eas submit --platform ios --profile preview --latest",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --watchman=false"
+  },
+  "private": true
+}

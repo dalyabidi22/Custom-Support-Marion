@@ -1,0 +1,15 @@
+node_modules
+.git
+.turbo
+**/.turbo
+**/dist
+**/.expo
+.env
+.env.*
+apps/api/.env
+apps/chatmarion/.env
+*.log
+.ollama-dev.pid
+.ollama-dev.log
+coverage
+.DS_Store

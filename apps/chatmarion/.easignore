@@ -1,0 +1,6 @@
+**/.turbo
+**/.expo
+**/dist
+**/*.log
+.ollama-dev.*
+.git

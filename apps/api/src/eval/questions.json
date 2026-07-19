@@ -1,0 +1,125 @@
+[
+  {
+    "id": "greeting-hello",
+    "message": "hello Marion",
+    "expectPath": "greeting",
+    "expectContains": ["Marion", "Hello"]
+  },
+  {
+    "id": "greeting-hey",
+    "message": "hey",
+    "expectPath": "greeting",
+    "expectContains": ["Marion"]
+  },
+  {
+    "id": "sql-order-missing-hammers",
+    "message": "Why no hammers on ORD-2024-001?",
+    "expectPath": "sql",
+    "expectContains": ["ORD-2024-001", "DEL-2024-001", "hammer"]
+  },
+  {
+    "id": "sql-delivery-status",
+    "message": "What is the status of delivery DEL-2024-003?",
+    "expectPath": "sql",
+    "expectContains": ["DEL-2024-003", "Harbor Bridge"]
+  },
+  {
+    "id": "sql-site-next-delivery",
+    "message": "When is the next delivery for Riverside Tower?",
+    "expectPath": "sql",
+    "expectContains": ["Riverside Tower", "DEL-2024-002"]
+  },
+  {
+    "id": "sql-delivery-missing-items",
+    "message": "I have not receive DEL-2024-001",
+    "expectPath": "sql",
+    "expectContains": ["DEL-2024-001", "hammer"]
+  },
+  {
+    "id": "sql-follow-up-hammers",
+    "priorMessages": [
+      {
+        "role": "user",
+        "content": "I have not receive DEL-2024-001"
+      }
+    ],
+    "message": "When I receive the hammers",
+    "expectPath": "sql",
+    "expectContains": ["DEL-2024-002"]
+  },
+  {
+    "id": "sql-order-summary",
+    "message": "Tell me about ORD-2024-002",
+    "expectPath": "sql",
+    "expectContains": ["ORD-2024-002", "Harbor Bridge"]
+  },
+  {
+    "id": "sql-order-partial-id",
+    "message": "When order 2024-004",
+    "expectPath": "sql",
+    "expectContains": ["ORD-2024-004", "Metro Parking"]
+  },
+  {
+    "id": "sql-order-delivery-follow-up",
+    "priorMessages": [
+      {
+        "role": "user",
+        "content": "Order ord-2024-004"
+      },
+      {
+        "role": "assistant",
+        "content": "ORD-2024-004 · Metro Parking Structure\nStatus: pending\n\nOrdered\n• 6× Claw Hammer 16oz"
+      }
+    ],
+    "message": "Delivery for this order",
+    "expectPath": "sql",
+    "expectContains": ["DEL-2024-005", "Deliveries"]
+  },
+  {
+    "id": "sql-order-timing-follow-up",
+    "priorMessages": [
+      {
+        "role": "user",
+        "content": "Order ord-2024-004"
+      },
+      {
+        "role": "assistant",
+        "content": "ORD-2024-004 · Metro Parking Structure\nStatus: pending"
+      }
+    ],
+    "message": "When I receive ?",
+    "expectPath": "sql",
+    "expectContains": ["DEL-2024-005", "Follow-up"]
+  },
+  {
+    "id": "rag-faq-return-window",
+    "message": "How many days do I have to return something to Marion?",
+    "expectPath": "rag",
+    "expectContainsAny": ["90", "ninety"]
+  },
+  {
+    "id": "rag-faq-support-phone",
+    "message": "What is the Marion customer support phone number?",
+    "expectPath": "rag",
+    "expectContains": ["1-800-628-0525"]
+  },
+  {
+    "id": "rag-faq-sunday-delivery",
+    "message": "Is Sunday available for delivery?",
+    "expectPath": "rag",
+    "expectContainsAny": ["Sunday", "not offered", "Saturday"],
+    "expectExcludes": ["ORD-2024-004", "DEL-2024-005"]
+  },
+  {
+    "id": "rag-gibberish",
+    "message": "Sdsldslkd random gibberish xyz",
+    "expectPath": "rag",
+    "expectContains": ["couldn't find relevant logistics records"]
+  },
+  {
+    "id": "rag-vague-hammers",
+    "message": "missing claw hammers on site",
+    "expectPath": "rag",
+    "expectContainsAny": ["hammer", "couldn't find relevant logistics records"]
+  }
+]

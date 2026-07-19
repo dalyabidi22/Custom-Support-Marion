@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+apps/api/.env
+apps/chatmarion/.env
+
+# Build & cache
+dist/
+.turbo/
+*.tsbuildinfo
+
+# Logs & runtime
+*.log
+.ollama-dev.pid
+.ollama-dev.log
+
+# OS
+.DS_Store
+
+# Test & coverage
+coverage/
+
+# Expo / React Native
+.expo/
+apps/chatmarion/.expo/
